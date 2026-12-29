@@ -21,18 +21,20 @@ const paint = () => {
   });
 };
 
+if (cells.length) cells[today - 1].classList.add('today');
+
 if (ring) {
-  const mid = $('.mid'), count = $('.steps span');
+  const data = JSON.parse($('#data').textContent), mid = $('.mid'), count = $('.steps span');
   let cur = 0;
   const show = n => {
     if (n === cur) return;
     cur = n;
-    const a = cells[n - 1];
-    mid.href = a.getAttribute('href');
-    $('.ar', mid).textContent = $('.ar', a).textContent;
-    mid.style.setProperty('--k', a.dataset.k);
-    $('b', mid).textContent = $('b', a).textContent;
-    $('i', mid).textContent = $('i', a).textContent;
+    const d = data[n - 1];
+    mid.href = d.u;
+    $('.ar', mid).textContent = d.a;
+    mid.style.setProperty('--k', d.k);
+    $('b', mid).textContent = d.t;
+    $('i', mid).textContent = d.m;
     count.textContent = (n === today ? 'Today’s Name, ' : '') + n + ' of 99';
     $$('.bead').forEach(b => b.classList.toggle('on', +b.dataset.n === n));
   };
@@ -57,7 +59,6 @@ if (ring) {
   ring.addEventListener('touchmove', e => { if (drag) e.preventDefault(); }, { passive: false });
   $('#prev').onclick = () => show((cur + 97) % 99 + 1);
   $('#next').onclick = () => show(cur % 99 + 1);
-  cells[today - 1].classList.add('today');
   show(today);
 }
 
